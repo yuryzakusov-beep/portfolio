@@ -153,13 +153,25 @@ function renderLayout({ title, description, bodyHtml, basePrefix = '' }) {
 </html>`;
 }
 
+function renderLeadExample(url = '') {
+  return `
+    <section class="lead-example" data-lead-example aria-label="Пример обработки заявки">
+      <div class="lead-example-top"><span>Битрикс24 · пример на тестовых данных</span><h2>Две отправки. Одна заявка.</h2></div>
+      <dl class="lead-example-data"><div><dt>Источник</dt><dd>Telegram</dd></div><div><dt>Кампания</dt><dd>Услуги</dd></div><div><dt>Карточек</dt><dd data-lead-count>0</dd></div></dl>
+      <div class="lead-example-actions" hidden><button class="btn btn-primary" type="button" data-lead-run>Отправить тестовую заявку</button><button class="btn btn-outline" type="button" data-lead-reset hidden>Сбросить</button></div>
+      <p class="lead-example-result" role="status" data-lead-status>Повтор той же заявки не создаёт вторую карточку.</p>
+      <p class="lead-example-note">Работает прямо здесь. Данные никуда не отправляются.</p>
+      ${url ? `<a class="lead-detail-link" href="${url}">Посмотреть, как устроен проект</a>` : ''}
+    </section>`;
+}
+
 function renderProjectCard(p, basePrefix = '', isFeatured = false) {
   const detailUrl = `${basePrefix}projects/${p.slug}/index.html`;
   const cls = isFeatured ? 'featured-card' : 'project-card reveal';
   return `
   <article class="${cls}" data-categories="${esc(p.categories.join(','))}">
     <a class="card-media" href="${detailUrl}">
-      <img src="${basePrefix}${esc(p.coverImage)}" alt="${esc(p.title)}" loading="lazy" width="640" height="400">
+      ${p.slug === 'bitrix-lead-source' ? '<span class="lead-card-summary"><strong>Источник заявки для Битрикс24</strong><span>Рекламные метки и проверка повторной отправки</span></span>' : `<img src="${basePrefix}${esc(p.coverImage)}" alt="${esc(p.title)}" loading="lazy" width="640" height="400">`}
     </a>
     <div class="card-body">
       <div class="card-cat">${esc(p.categoryLabel)}</div>
@@ -222,10 +234,7 @@ function buildHomePage() {
           <p>Помогу собрать заявки в одном месте, убрать ручной перенос данных или запустить сайт, с которого легко написать вам.</p>
           <div class="aiaaa-cta"><a class="btn btn-coral" href="#contact">Обсудить задачу</a><a class="btn btn-outline" href="#portfolio">Посмотреть работы</a></div>
         </div>
-        <a class="aiaaa-case" href="projects/bitrix-lead-source/">
-          <img src="assets/images/bitrix-lead-source-cover.png" alt="" fetchpriority="high">
-          <div><span>Собственная разработка · Битрикс24</span><strong>Как узнать, откуда пришла заявка</strong><span>Проверка дублей и сохранение рекламных меток</span></div>
-        </a>
+        ${renderLeadExample('projects/bitrix-lead-source/')}
       </div>
     </section>
     <!-- Избранные работы (Карусель) -->
@@ -442,7 +451,7 @@ function buildProjectPage(project) {
           </div>
         </div>
         <div class="detail-cover">
-          <img src="${basePrefix}${esc(project.coverImage)}" alt="${esc(project.title)}">
+          ${project.slug === 'bitrix-lead-source' ? renderLeadExample() : `<img src="${basePrefix}${esc(project.coverImage)}" alt="${esc(project.title)}">`}
         </div>
       </section>
 
