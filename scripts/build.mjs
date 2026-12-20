@@ -182,7 +182,7 @@ function renderProjectCard(p, basePrefix = '', isFeatured = false) {
   return `
   <article class="${cls}" data-categories="${esc(p.categories.join(','))}">
     <a class="card-media" href="${detailUrl}">
-      ${p.slug === 'bitrix-lead-source' ? '<span class="lead-card-summary"><strong>Источник заявки для Битрикс24</strong><span>Рекламные метки и проверка повторной отправки</span></span>' : `<img src="${basePrefix}${esc(p.coverImage)}" alt="${esc(p.title)}" loading="lazy" width="640" height="400">`}
+      ${p.slug === 'bitrix-lead-source' ? `<img src="${basePrefix}assets/images/bitrix-source-visual.svg" alt="Битрикс24: две отправки из Telegram, одна карточка заявки" loading="lazy" width="640" height="400">` : `<img src="${basePrefix}${esc(p.coverImage)}" alt="${esc(p.title)}" loading="lazy" width="640" height="400">`}
     </a>
     <div class="card-body">
       <div class="card-cat">${esc(p.categoryLabel)}</div>
