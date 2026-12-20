@@ -1724,3 +1724,11 @@ body.reduce-motion *::after {
 .lead-card-summary{padding:clamp(15px,3vw,34px);width:100%;height:100%;display:grid;align-content:center;gap:7px;background:#f2e8f5;color:#482752;line-height:1.45}
 .lead-card-summary strong{font-size:1.25rem}
 @media(max-width:430px){.site-header .brand-person{font-size:.82rem}.lead-example{padding:15px}.lead-example-actions .btn{font-size:.91rem;padding:9px 12px}}
+/* Keep long contact labels and the composer inside narrow viewports. */
+@media(max-width:800px){
+ .contact-box{grid-template-columns:minmax(0,1fr)}
+ .contact-box>*{min-width:0}
+ .contact-pill{flex-wrap:wrap}
+ .contact-pill>div,.contact-pill-value{min-width:0;overflow-wrap:anywhere}
+ #tgComposerBtn{white-space:normal;text-align:center;min-width:0}
+}
