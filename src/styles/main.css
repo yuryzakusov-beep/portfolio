@@ -1693,3 +1693,10 @@ body.reduce-motion *::after {
 :where(a,button,textarea):focus-visible{outline:3px solid #793d8e;outline-offset:3px}
 @media(max-width:800px){.aiaaa-intro-grid{grid-template-columns:1fr}.footer-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.footer-grid>div:first-child{grid-column:1/-1}}
 @media(max-width:420px){.footer-grid{gap:13px}.aiaaa-intro-grid{padding-inline:17px}.footer-bottom-links{flex-wrap:wrap}}
+
+.aiaaa-credentials{display:grid;grid-template-columns:minmax(0,.67fr) minmax(0,1fr);align-items:start;gap:clamp(16px,4vw,42px);padding:clamp(15px,3vw,33px);margin:0 0 30px;border:1px solid var(--border);background:var(--surface);border-radius:18px}
+.aiaaa-portrait{margin:0;max-width:396px}.aiaaa-portrait img,.aiaaa-certificate img{width:100%;height:auto;border-radius:9px}
+.aiaaa-portrait figcaption{color:var(--text-muted);font-weight:700;margin-top:.5rem}
+.aiaaa-course h3{font-size:1.24rem;margin:0 0 7px}.aiaaa-course p{margin:0 0 11px;color:var(--text-muted)}
+.aiaaa-certificate{color:var(--primary);display:inline-grid;gap:.5rem;max-width:565px;font-weight:740;text-decoration:underline;text-underline-offset:3px}
+@media(max-width:640px){.aiaaa-credentials{grid-template-columns:1fr}.aiaaa-portrait{max-width:300px}}
