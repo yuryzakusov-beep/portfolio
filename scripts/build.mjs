@@ -50,7 +50,7 @@ function renderHeader(basePrefix = '') {
   <header class="site-header">
     <div class="container header-inner">
       <a class="brand-logo" href="${homeHref}">
-        <span class="brand-mark" aria-hidden="true">A</span>
+        <img class="brand-mark" src="${basePrefix}assets/brand/aiaaa.svg" width="36" height="36" alt="">
         <span>AIAAA <small class="brand-person">${esc(site.brand.name)}</small></span>
       </a>
       <nav class="nav-links" aria-label="Основная навигация">
@@ -96,14 +96,14 @@ function renderFooter(basePrefix = '') {
     <div class="container">
       <div class="footer-grid">
         <div>
-          <a class="footer-brand" href="${basePrefix}index.html"><span class="brand-mark" aria-hidden="true">A</span> AIAAA</a>
+          <a class="footer-brand" href="${basePrefix}index.html"><img class="brand-mark" src="${basePrefix}assets/brand/aiaaa.svg" width="36" height="36" alt=""> AIAAA</a>
           <p class="footer-about">Юрий Закусов. Сайты, боты и автоматизация для небольших команд.</p>
         </div>
         <nav class="footer-col" aria-label="Контакты">
           <h2>Связаться с нами</h2>
           <ul>
-            <li><a href="${esc(site.brand.telegramUrl)}">Написать в Telegram: ${esc(site.brand.telegramHandle)}</a></li>
-            <li><a href="${esc(site.brand.channelUrl)}">Канал с работами</a></li>
+            <li><a href="${esc(site.brand.telegramUrl)}">${ICONS.telegram} Написать в Telegram: ${esc(site.brand.telegramHandle)}</a></li>
+            <li><a href="${esc(site.brand.channelUrl)}">${ICONS.telegram} Канал с работами</a></li>
             <li><a href="${basePrefix}index.html#contact">Описать задачу</a></li><li><a href="${basePrefix}support/">Помощник AIAAA</a></li>
           </ul>
         </nav>
@@ -137,6 +137,16 @@ function renderLayout({ title, description, bodyHtml, basePrefix = '' }) {
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>${esc(title)}</title>
   <meta name="description" content="${esc(description)}">
+  <link rel="icon" href="${basePrefix}assets/brand/aiaaa.svg" type="image/svg+xml">
+  <meta property="og:site_name" content="AIAAA">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="${esc(title)}">
+  <meta property="og:description" content="${esc(description)}">
+  <meta property="og:image" content="https://yuryzakusov-beep.github.io/portfolio/assets/brand/share.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="AIAAA — портфолио Юрия Закусова">
+  <meta name="twitter:card" content="summary_large_image">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
@@ -551,6 +561,7 @@ fs.mkdirSync(DIST, { recursive: true });
 copyDir(path.join(ROOT, 'src', 'styles'), path.join(DIST, 'styles'));
 copyDir(path.join(ROOT, 'src', 'scripts'), path.join(DIST, 'scripts'));
 copyDir(path.join(ROOT, 'src', 'assets'), path.join(DIST, 'assets'));
+fs.writeFileSync(path.join(DIST,'assets','brand','share.jpg'),Buffer.from(fs.readFileSync(path.join(ROOT,'data','brand-share.b64'),'utf8'),'base64'));
 for(const [name, parts] of [['yury-zakusov',1],['certificate-gora',4]]){
   const source=Array.from({length:parts},(_,i)=>fs.readFileSync(path.join(ROOT,'data','credentials',name+'.'+(i+1)+'.b64'),'utf8').trim()).join('');
   fs.writeFileSync(path.join(DIST,'assets','images',name+'.jpg'),Buffer.from(source,'base64'));
