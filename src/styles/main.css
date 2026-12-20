@@ -1759,3 +1759,7 @@ body{font-size:1rem;line-height:1.62}
 .lead-example-data dd{font-variant-numeric:tabular-nums}
 @media(max-width:1080px){.site-header .nav-links,.site-header .header-cta-desktop{display:none}.site-header .burger-btn{display:inline-flex}}
 @media(max-width:480px){.site-header .brand-person{font-size:.875rem}.aiaaa-pitch p,.section-desc{font-size:1rem}.footer-col a,.footer-bottom-links a{overflow-wrap:anywhere}}
+
+/* Preserve link labels and reserve icon space on small screens. */
+img.brand-mark,.site-header img.brand-mark{display:block;object-fit:contain;flex:none;background:transparent;box-shadow:none}
+.footer-col a svg{display:inline-block;vertical-align:-.2em;margin-inline-end:.25em}
