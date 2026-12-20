@@ -1671,3 +1671,25 @@ body.reduce-motion *::after {
     padding: 24px 18px;
   }
 }
+
+/* AIAAA studio: restrained lavender and rose, with the work visible first. */
+:root{--bg:#faf5f4;--surface:#fffdfd;--surface-alt:#f6eff7;--surface-tint:#f4eaf6;--text:#282037;--text-muted:#59475f;--text-soft:#69586c;--border:#e6d8e8;--border-strong:#d8c4de;--primary:#653b84;--primary-hover:#4a2866;--primary-soft:#f4e9f6;--coral:#863c69;--coral-soft:#f7e7f0;--footer-bg:#f2e7f3;--footer-border:#dac6df}
+.brand-person{display:block;font-size:.76rem;font-weight:650;color:var(--text-muted)}
+.aiaaa-intro{background:linear-gradient(125deg,#fbf0ed 6%,#f5ebf8 72%,#ece6f5);padding:clamp(35px,7vw,105px) 0;border-bottom:1px solid var(--border)}
+.aiaaa-intro-grid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);align-items:center;gap:clamp(22px,5vw,75px)}
+.aiaaa-pitch h1{font-size:clamp(2.25rem,5.2vw,4.75rem);line-height:1.02;letter-spacing:-.058em;margin:.2em 0}
+.aiaaa-pitch p{max-width:47ch;font-size:clamp(1rem,1.45vw,1.22rem);color:var(--text-muted)}
+.aiaaa-cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.aiaaa-case{background:#fffdfd;border:1px solid var(--border-strong);border-radius:18px;overflow:hidden;box-shadow:0 18px 45px #663d7b22}
+.aiaaa-case>img{width:100%;aspect-ratio:16/9;object-fit:contain;background:#291e38}
+.aiaaa-case>div{padding:14px 19px;display:grid;gap:4px}.aiaaa-case span{color:var(--text-muted);font-size:.92rem}.aiaaa-case strong{font-size:1.16rem;color:#502d69}.aiaaa-case:hover strong{text-decoration:underline}
+.site-footer{background:linear-gradient(125deg,#fbf2ee,#f0e5f5);color:#382a43;border-top:1px solid var(--footer-border)}
+.footer-grid{grid-template-columns:1.3fr 1fr .85fr;gap:24px}
+.footer-brand,.footer-col h2{color:#392d46}.footer-col h2{font-size:1.04rem;margin:0 0 6px}
+.footer-about,.footer-col a,.footer-bottom,.footer-bottom-links a{color:#51405e}.footer-col a,.footer-bottom-links a{text-decoration:underline;text-underline-offset:3px}
+.footer-col a:hover,.footer-bottom-links a:hover{color:#6b2862}
+.footer-top-link{color:#4b2a62;background:#fef9ff;border-color:#dbc7e0}
+.aiaaa-info{max-width:840px}.aiaaa-info p{margin-block:1rem;font-size:1.05rem}.aiaaa-info a{text-decoration:underline;color:var(--primary)}
+:where(a,button,textarea):focus-visible{outline:3px solid #793d8e;outline-offset:3px}
+@media(max-width:800px){.aiaaa-intro-grid{grid-template-columns:1fr}.footer-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.footer-grid>div:first-child{grid-column:1/-1}}
+@media(max-width:420px){.footer-grid{gap:13px}.aiaaa-intro-grid{padding-inline:17px}.footer-bottom-links{flex-wrap:wrap}}
