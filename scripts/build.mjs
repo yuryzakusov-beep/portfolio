@@ -104,7 +104,7 @@ function renderFooter(basePrefix = '') {
           <ul>
             <li><a href="${esc(site.brand.telegramUrl)}">Написать в Telegram: ${esc(site.brand.telegramHandle)}</a></li>
             <li><a href="${esc(site.brand.channelUrl)}">Канал с работами</a></li>
-            <li><a href="${basePrefix}index.html#contact">Описать задачу</a></li>
+            <li><a href="${basePrefix}index.html#contact">Описать задачу</a></li><li><a href="${basePrefix}support/">Помощник AIAAA</a></li>
           </ul>
         </nav>
         <nav class="footer-col" aria-label="Работа с AIAAA">
@@ -149,6 +149,7 @@ function renderLayout({ title, description, bodyHtml, basePrefix = '' }) {
   </main>
   ${renderFooter(basePrefix)}
   <script src="${basePrefix}scripts/main.js" defer></script>
+  <script src="${basePrefix}scripts/support.js" defer></script>
 </body>
 </html>`;
 }
@@ -532,6 +533,14 @@ function build404Page() {
 }
 
 const siteInfo = [
+  ['support','Поддержка AIAAA',`<section class="aiaaa-support" id="support" data-aiaaa-support aria-labelledby="aiaaa-help-title">
+  <h2 id="aiaaa-help-title">Помощник AIAAA</h2><p>Выберите тему. Помощник подскажет, что делать дальше.</p>
+  <label>Тема<select><option value="order">Обсудить новую задачу</option><option value="payment">Вопрос об оплате</option><option value="existing">Помощь по готовому проекту</option></select></label>
+  <p data-support-answer role="status">Опишите, что сейчас занимает время и какой результат нужен.</p>
+  <label>Сообщение Юрию <textarea rows="3" maxlength="500" placeholder="Без паролей, кодов и данных карты"></textarea></label>
+  <a class="aiaaa-support-action" data-support-chat href="https://t.me/yury_zakusov">Открыть черновик в Telegram</a>
+  <small>Текст остаётся на странице до перехода в Telegram. Сообщение отправляете вы.</small>
+</section>`],
   ['privacy','Политика конфиденциальности',`<p>На этом сайте-портфолио нет регистрации, оплаты и форм, отправляющих текст на сервер AIAAA. В поле для обращения текст собирается в браузере; только при переходе в Telegram он передаётся этому сервису для открытия черновика. Отправку сообщения подтверждаете вы.</p><p>Выбор режима анимации сохраняется в браузере. Сайт опубликован на GitHub Pages. При переходе на внешние сервисы действуют их правила. Не включайте в сообщение пароли, токены и номера карт.</p><p>Вопросы по данным: <a href="${esc(site.brand.telegramUrl)}">Telegram Юрия Закусова</a>.</p>`],
   ['terms','Пользовательское соглашение',`<p>Этот сайт знакомит с работами и услугами AIAAA. Примеры с тестовыми данными обозначены в самих проектах. Просмотр портфолио или сообщение в Telegram не создают обязанности заказать или оплатить работу.</p><p>Объём, сроки, стоимость, порядок приёмки и сопровождение согласуем отдельно до начала работ. Оплата на сайте не принимается.</p><p><a href="../index.html#contact">Обсудить задачу</a></p>`]
 ];

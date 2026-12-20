@@ -1732,3 +1732,12 @@ body.reduce-motion *::after {
  .contact-pill>div,.contact-pill-value{min-width:0;overflow-wrap:anywhere}
  #tgComposerBtn{white-space:normal;text-align:center;min-width:0}
 }
+
+.aiaaa-support,.aiaaa-checkout{box-sizing:border-box;width:min(100% - 32px,680px);margin:32px auto;padding:clamp(16px,4vw,32px);background:#fffafd;border:1px solid #ddc8df;border-radius:14px;color:#32203b;font:1rem/1.52 system-ui,sans-serif}
+.aiaaa-support h2,.aiaaa-checkout h1{margin:0 0 10px;line-height:1.12;color:#32203b}
+.aiaaa-support label,.aiaaa-checkout label{display:grid;gap:5px;margin:13px 0;font-weight:700}
+.aiaaa-support textarea,.aiaaa-support select,.aiaaa-checkout input,.aiaaa-checkout select{box-sizing:border-box;min-height:44px;max-width:100%;width:100%;border:1px solid #98819f;border-radius:7px;background:#fff;color:#32203b;padding:9px;font:inherit}
+.aiaaa-support-action,.aiaaa-checkout button{display:inline-flex;align-items:center;min-height:44px;padding:8px 14px;background:#6b355e;color:white;border:0;border-radius:8px;font:700 1rem system-ui;text-decoration:none}
+.aiaaa-support small{display:block;margin-top:8px;color:#56455e}.aiaaa-checkout [role=status]{padding:10px 13px;background:#f7edf6;color:#402746;font-weight:650}
+.aiaaa-support :focus-visible,.aiaaa-checkout :focus-visible{outline:3px solid #924b88;outline-offset:2px}
+.aiaaa-checkout .form-actions{display:flex;gap:7px;flex-wrap:wrap}.aiaaa-checkout [data-cancel]{background:#f0deef;color:#49253f}.aiaaa-checkout a:not(.aiaaa-support-action){color:#5a2c60;text-decoration:underline}
