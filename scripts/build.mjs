@@ -50,8 +50,8 @@ function renderHeader(basePrefix = '') {
   <header class="site-header">
     <div class="container header-inner">
       <a class="brand-logo" href="${homeHref}">
-        <span class="brand-mark">ЮЗ</span>
-        <span>${esc(site.brand.name)}</span>
+        <span class="brand-mark" aria-hidden="true">A</span>
+        <span>AIAAA <small class="brand-person">${esc(site.brand.name)}</small></span>
       </a>
       <nav class="nav-links" aria-label="Основная навигация">
         <a class="${basePrefix ? '' : 'is-current'}" href="${basePrefix}index.html">Главная</a>
@@ -92,61 +92,37 @@ function renderHeader(basePrefix = '') {
 
 function renderFooter(basePrefix = '') {
   return `
-  <footer class="site-footer">
+  <footer class="site-footer" id="site-footer">
     <div class="container">
       <div class="footer-grid">
         <div>
-          <a class="footer-brand" href="${basePrefix}index.html">
-            <span class="brand-mark">ЮЗ</span>
-            <span>${esc(site.brand.name)}</span>
-          </a>
-          <p class="footer-about">${esc(site.brand.tagline)}. Понятные решения без лишней сложности и скрытых условий.</p>
-          <a class="btn btn-coral btn-sm" href="${esc(site.brand.telegramUrl)}" target="_blank" rel="noopener noreferrer">
-            ${ICONS.telegram}
-            <span>Написать в Telegram</span>
-          </a>
+          <a class="footer-brand" href="${basePrefix}index.html"><span class="brand-mark" aria-hidden="true">A</span> AIAAA</a>
+          <p class="footer-about">Юрий Закусов. Сайты, боты и автоматизация для небольших команд.</p>
         </div>
-        <div class="footer-col">
-          <h4>Разделы сайта</h4>
+        <nav class="footer-col" aria-label="Контакты">
+          <h2>Связаться с нами</h2>
           <ul>
-            <li><a href="${basePrefix}index.html">Главная</a></li>
-            <li><a href="${basePrefix}index.html#portfolio">Мои работы</a></li>
-            <li><a href="${basePrefix}index.html#services">Чем могу помочь</a></li>
+            <li><a href="${esc(site.brand.telegramUrl)}">Написать в Telegram: ${esc(site.brand.telegramHandle)}</a></li>
+            <li><a href="${esc(site.brand.channelUrl)}">Канал с работами</a></li>
+            <li><a href="${basePrefix}index.html#contact">Описать задачу</a></li>
+          </ul>
+        </nav>
+        <nav class="footer-col" aria-label="Работа с AIAAA">
+          <h2>Работа с AIAAA</h2>
+          <ul>
+            <li><a href="${basePrefix}index.html#portfolio">Портфолио</a></li>
+            <li><a href="${basePrefix}index.html#services">Услуги</a></li>
             <li><a href="${basePrefix}index.html#process">Как я работаю</a></li>
-            <li><a href="${basePrefix}index.html#about">Обо мне</a></li>
-            <li><a href="${basePrefix}index.html#contact">Обсудить задачу</a></li>
           </ul>
-        </div>
-        <div class="footer-col">
-          <h4>Направления</h4>
-          <ul>
-            <li><a href="${basePrefix}index.html#portfolio">ИИ-агенты и AIAA V47</a></li>
-            <li><a href="${basePrefix}index.html#portfolio">Telegram-боты</a></li>
-            <li><a href="${basePrefix}index.html#portfolio">Сценарии n8n и Make</a></li>
-            <li><a href="${basePrefix}index.html#portfolio">CRM и обработка заявок</a></li>
-            <li><a href="${basePrefix}index.html#portfolio">Python, API и таблицы</a></li>
-            <li><a href="${basePrefix}index.html#portfolio">Современные сайты</a></li>
-          </ul>
-        </div>
-        <div class="footer-col">
-          <h4>Контакты и площадки</h4>
-          <ul>
-            <li><a href="${esc(site.brand.telegramUrl)}" target="_blank" rel="noopener noreferrer">Telegram: ${esc(site.brand.telegramHandle)}</a></li>
-            <li><a href="${esc(site.brand.channelUrl)}" target="_blank" rel="noopener noreferrer">Канал: ${esc(site.brand.channelLabel)}</a></li>
-            <li><a href="${esc(site.brand.flUrl)}" target="_blank" rel="noopener noreferrer">Портфолио на FL.ru</a></li>
-            <li><a href="${esc(site.brand.workzillaUrl)}" target="_blank" rel="noopener noreferrer">Профиль на Workzilla</a></li>
-          </ul>
-        </div>
-      </div>
-      <div class="footer-disclaimer">
-        Информация на сайте носит ознакомительный характер и не является публичной офертой. Итоговый объём, сроки и стоимость работ согласуются индивидуально после разбора задачи и проверки доступов.
+        </nav>
       </div>
       <div class="footer-bottom">
-        <div>© 2026 ${esc(site.brand.name)}. Все права защищены.</div>
+        <div>© 2026 AIAAA. Все права защищены.</div>
         <div class="footer-bottom-links">
-          <a href="${esc(site.brand.telegramUrl)}" target="_blank" rel="noopener noreferrer">Telegram: ${esc(site.brand.telegramHandle)}</a>
-          <a href="${esc(site.brand.channelUrl)}" target="_blank" rel="noopener noreferrer">Канал: ${esc(site.brand.channelLabel)}</a>
-          <a class="footer-top-link" href="#top">Наверх ↑</a>
+          <a href="${basePrefix}privacy/">Политика конфиденциальности</a>
+          <span aria-hidden="true">·</span>
+          <a href="${basePrefix}terms/">Пользовательское соглашение</a>
+          <a class="footer-top-link" href="#top">Наверх</a>
         </div>
       </div>
     </div>
@@ -202,32 +178,6 @@ function renderProjectCard(p, basePrefix = '', isFeatured = false) {
 }
 
 function buildHomePage() {
-  const heroSlidesHtml = site.heroSlides.map((s, idx) => `
-    <div class="hero-slide ${idx === 0 ? 'is-active' : ''}" aria-hidden="${idx === 0 ? 'false' : 'true'}">
-      <div class="hero-media">
-        <img src="${esc(s.image)}" alt="${esc(s.alt)}" ${idx === 0 ? 'fetchpriority="high"' : 'loading="lazy"'}>
-      </div>
-      <div class="hero-scrim" aria-hidden="true"></div>
-      <div class="hero-inner">
-        <div class="container">
-          <div class="hero-content">
-            <div class="hero-badge"><span class="hero-badge-dot"></span>${esc(s.badge)}</div>
-            ${idx === 0 ? `<h1 class="hero-title">${esc(s.title)}</h1>` : `<h2 class="hero-title">${esc(s.title)}</h2>`}
-            <p class="hero-subtitle">${esc(s.subtitle)}</p>
-            <div class="hero-cta">
-              <a class="btn btn-coral" href="#portfolio">Посмотреть мои работы ${ICONS.arrowRight}</a>
-              <a class="btn btn-glass" href="#contact">${ICONS.telegram} Обсудить задачу</a>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>`).join('');
-
-  const heroDotsHtml = site.heroSlides.map((s, idx) => `
-    <button class="hero-dot ${idx === 0 ? 'is-active' : ''}" type="button" aria-label="Слайд ${idx + 1}: ${esc(s.badge)}" aria-current="${idx === 0 ? 'true' : 'false'}">
-      <span class="hero-dot-progress"></span>
-    </button>`).join('');
-
   const featuredProjects = projects.filter((p) => p.featured);
   const categoryCounts = Object.fromEntries(
     site.categories.map((c) => [
@@ -264,59 +214,20 @@ function buildHomePage() {
     </div>`).join('');
 
   const bodyHtml = `
-    <!-- 1. Главный экран (полноширинный) -->
-    <section class="hero-section" aria-label="Главный экран">
-      <div id="heroStage" class="hero-stage" tabindex="0" aria-roledescription="carousel" aria-label="Направления работы">
-        <div class="hero-slides">
-          ${heroSlidesHtml}
+    <section class="aiaaa-intro" aria-labelledby="aiaaa-title">
+      <div class="container aiaaa-intro-grid">
+        <div class="aiaaa-pitch">
+          <div class="section-eyebrow">AIAAA · Юрий Закусов</div>
+          <h1 id="aiaaa-title">Сайты, боты и автоматизация для бизнеса</h1>
+          <p>Помогу собрать заявки в одном месте, убрать ручной перенос данных или запустить сайт, с которого легко написать вам.</p>
+          <div class="aiaaa-cta"><a class="btn btn-coral" href="#contact">Обсудить задачу</a><a class="btn btn-outline" href="#portfolio">Посмотреть работы</a></div>
         </div>
-        <div class="hero-controls-wrap">
-          <div class="container">
-            <div class="hero-controls">
-              <div class="hero-dots" role="tablist" aria-label="Выбор слайда">
-                ${heroDotsHtml}
-              </div>
-              <div class="hero-nav-group">
-                <span id="heroCounter" class="hero-counter" aria-live="polite">1 / ${site.heroSlides.length}</span>
-                <button id="heroPlayPause" class="hero-icon-btn" type="button" aria-label="Поставить на паузу" data-state="playing">
-                  <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="4" width="4" height="16" rx="1"/><rect x="14" y="4" width="4" height="16" rx="1"/></svg>
-                </button>
-                <button id="heroPrev" class="hero-icon-btn" type="button" aria-label="Предыдущий слайд">${ICONS.arrowLeft}</button>
-                <button id="heroNext" class="hero-icon-btn" type="button" aria-label="Следующий слайд">${ICONS.chevronRight}</button>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <div class="facts-bar">
-        <div class="container">
-          <div class="facts-strip">
-            <div class="fact-card">
-              <div class="fact-num">${projects.length}</div>
-              <div class="fact-label">Примеров работ</div>
-              <div class="fact-sub">Реальные схемы, код и материалы из t.me/integrator_raboty</div>
-            </div>
-            <div class="fact-card">
-              <div class="fact-num">6</div>
-              <div class="fact-label">Направлений</div>
-              <div class="fact-sub">ИИ-агенты, Telegram-боты, n8n, CRM, Python и сайты</div>
-            </div>
-            <div class="fact-card">
-              <div class="fact-num">1–2 дня</div>
-              <div class="fact-label">Быстрый пилот</div>
-              <div class="fact-sub">Сначала проверяем задачу на малом объёме данных</div>
-            </div>
-            <div class="fact-card">
-              <div class="fact-num">Telegram</div>
-              <div class="fact-label">Прямая связь</div>
-              <div class="fact-sub">Общаемся напрямую без посредников: @yury_zakusov</div>
-            </div>
-          </div>
-        </div>
+        <a class="aiaaa-case" href="projects/bitrix-lead-source/">
+          <img src="assets/images/bitrix-lead-source-cover.png" alt="" fetchpriority="high">
+          <div><span>Собственная разработка · Битрикс24</span><strong>Как узнать, откуда пришла заявка</strong><span>Проверка дублей и сохранение рекламных меток</span></div>
+        </a>
       </div>
     </section>
-
     <!-- Избранные работы (Карусель) -->
     <section class="section" aria-label="Избранные проекты">
       <div class="container">
@@ -448,7 +359,7 @@ function buildHomePage() {
           </div>
 
           <div class="tg-composer">
-            <h3>Собрать сообщение за 15 секунд</h3>
+            <h3>Подготовить сообщение</h3>
             <p class="tg-composer-sub">Выберите направление и напишите пару слов — откроется Telegram уже с готовым текстом.</p>
             <div class="topic-chips" role="group" aria-label="Выберите направление">
               <button class="topic-chip" type="button" data-topic="Telegram-бот">Telegram-бот</button>
@@ -606,6 +517,10 @@ function build404Page() {
   });
 }
 
+const siteInfo = [
+  ['privacy','Политика конфиденциальности',`<p>На этом сайте-портфолио нет регистрации, оплаты и форм, отправляющих текст на сервер AIAAA. В поле для обращения текст собирается в браузере; только при переходе в Telegram он передаётся этому сервису для открытия черновика. Отправку сообщения подтверждаете вы.</p><p>Выбор режима анимации сохраняется в браузере. Сайт опубликован на GitHub Pages. При переходе на внешние сервисы действуют их правила. Не включайте в сообщение пароли, токены и номера карт.</p><p>Вопросы по данным: <a href="${esc(site.brand.telegramUrl)}">Telegram Юрия Закусова</a>.</p>`],
+  ['terms','Пользовательское соглашение',`<p>Этот сайт знакомит с работами и услугами AIAAA. Примеры с тестовыми данными обозначены в самих проектах. Просмотр портфолио или сообщение в Telegram не создают обязанности заказать или оплатить работу.</p><p>Объём, сроки, стоимость, порядок приёмки и сопровождение согласуем отдельно до начала работ. Оплата на сайте не принимается.</p><p><a href="../index.html#contact">Обсудить задачу</a></p>`]
+];
 // Run build
 fs.rmSync(DIST, { recursive: true, force: true });
 fs.mkdirSync(DIST, { recursive: true });
@@ -617,6 +532,11 @@ copyDir(path.join(ROOT, 'src', 'assets'), path.join(DIST, 'assets'));
 fs.writeFileSync(path.join(DIST, 'index.html'), buildHomePage(), 'utf8');
 fs.writeFileSync(path.join(DIST, '404.html'), build404Page(), 'utf8');
 fs.writeFileSync(path.join(DIST, '.nojekyll'), '', 'utf8');
+for(const [slug,title,content] of siteInfo){
+  const dir=path.join(DIST,slug);fs.mkdirSync(dir,{recursive:true});
+  const bodyHtml=`<section class="section"><div class="container aiaaa-info"><h1 class="section-title">${title}</h1>${content}</div></section>`;
+  fs.writeFileSync(path.join(dir,'index.html'),renderLayout({title:`${title} — AIAAA`,description:title,bodyHtml,basePrefix:'../'}),'utf8');
+}
 
 for (const project of projects) {
   const dir = path.join(DIST, 'projects', project.slug);
