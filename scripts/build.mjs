@@ -313,6 +313,11 @@ function buildHomePage() {
             <h2 class="section-title">${esc(site.about.headline)}</h2>
           </div>
         </div>
+        <div class="aiaaa-credentials" id="certificate">
+          <figure class="aiaaa-portrait"><img src="assets/images/yury-zakusov.jpg" width="396" height="363" loading="lazy" alt="Юрий Закусов"><figcaption>Юрий Закусов</figcaption></figure>
+          <div class="aiaaa-course"><h3>Сертификат GORA ACADEMY</h3><p>Курс «Автоматизация бизнеса с помощью искусственного интеллекта». Сертификат № 00090 от 12 февраля 2026 года.</p>
+          <a class="aiaaa-certificate" href="assets/images/certificate-gora.jpg"><img src="assets/images/certificate-gora.jpg" width="1600" height="1131" loading="lazy" alt=""><span>Открыть сертификат в полном размере</span></a></div>
+        </div>
         <div class="about-layout reveal">
           <div class="about-text">
             <p class="about-lead">${esc(site.about.lead)}</p>
@@ -528,6 +533,10 @@ fs.mkdirSync(DIST, { recursive: true });
 copyDir(path.join(ROOT, 'src', 'styles'), path.join(DIST, 'styles'));
 copyDir(path.join(ROOT, 'src', 'scripts'), path.join(DIST, 'scripts'));
 copyDir(path.join(ROOT, 'src', 'assets'), path.join(DIST, 'assets'));
+for(const [name, parts] of [['yury-zakusov',1],['certificate-gora',4]]){
+  const source=Array.from({length:parts},(_,i)=>fs.readFileSync(path.join(ROOT,'data','credentials',name+'.'+(i+1)+'.b64'),'utf8').trim()).join('');
+  fs.writeFileSync(path.join(DIST,'assets','images',name+'.jpg'),Buffer.from(source,'base64'));
+}
 
 fs.writeFileSync(path.join(DIST, 'index.html'), buildHomePage(), 'utf8');
 fs.writeFileSync(path.join(DIST, '404.html'), build404Page(), 'utf8');
