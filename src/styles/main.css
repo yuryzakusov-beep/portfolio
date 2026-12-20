@@ -1741,3 +1741,21 @@ body.reduce-motion *::after {
 .aiaaa-support small{display:block;margin-top:8px;color:#56455e}.aiaaa-checkout [role=status]{padding:10px 13px;background:#f7edf6;color:#402746;font-weight:650}
 .aiaaa-support :focus-visible,.aiaaa-checkout :focus-visible{outline:3px solid #924b88;outline-offset:2px}
 .aiaaa-checkout .form-actions{display:flex;gap:7px;flex-wrap:wrap}.aiaaa-checkout [data-cancel]{background:#f0deef;color:#49253f}.aiaaa-checkout a:not(.aiaaa-support-action){color:#5a2c60;text-decoration:underline}
+
+/* Readable studio type, keeping the existing Manrope family and palette. */
+body{font-size:1rem;line-height:1.62}
+.brand-logo,.site-header .brand-person{line-height:1.24}
+.site-header .brand-person{font-size:.9375rem}
+.site-header .nav-links a,.site-header .header-cta-desktop,.header-actions .motion-toggle{font-size:.9375rem}
+.site-header .nav-links a{padding-inline:8px}
+.aiaaa-pitch h1{font-size:clamp(2.125rem,4.7vw,4.3rem);letter-spacing:-.047em;line-height:1.075}
+.aiaaa-pitch p,.section-desc,.about-lead,.aiaaa-info p{font-size:1.0625rem;line-height:1.6}
+.section-title{line-height:1.15;letter-spacing:-.035em}
+.card-problem,.card-benefit,.service-desc{font-size:1rem;line-height:1.52}
+.aiaaa-credentials figcaption,.aiaaa-course p,.aiaaa-course a,.aiaaa-support{line-height:1.6}
+.composer-textarea,.topic-chip,.aiaaa-support select,.aiaaa-support textarea,.contact-pill-value{font-size:1rem}
+.topic-chip,.btn,.filter-btn{min-height:44px}
+.lead-example-data dt,.lead-example-note,.footer-about,.footer-bottom-links a{font-size:.9375rem}
+.lead-example-data dd{font-variant-numeric:tabular-nums}
+@media(max-width:1080px){.site-header .nav-links,.site-header .header-cta-desktop{display:none}.site-header .burger-btn{display:inline-flex}}
+@media(max-width:480px){.site-header .brand-person{font-size:.875rem}.aiaaa-pitch p,.section-desc{font-size:1rem}.footer-col a,.footer-bottom-links a{overflow-wrap:anywhere}}
