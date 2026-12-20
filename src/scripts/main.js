@@ -293,3 +293,33 @@
     });
   }
 })();
+
+// An isolated browser-only replay. No CRM calls or network requests.
+document.querySelectorAll('[data-lead-example]').forEach((example) => {
+  const run = example.querySelector('[data-lead-run]');
+  const reset = example.querySelector('[data-lead-reset]');
+  const count = example.querySelector('[data-lead-count]');
+  const status = example.querySelector('[data-lead-status]');
+  const actions = example.querySelector('.lead-example-actions');
+  const cards = new Map();
+  const request = { id: 'portfolio-test-1', source: 'telegram', campaign: 'service' };
+  actions.hidden = false;
+  run.addEventListener('click', () => {
+    const existed = cards.has(request.id);
+    if (!existed) cards.set(request.id, request);
+    count.textContent = String(cards.size);
+    status.textContent = existed
+      ? 'Повтор найден. По-прежнему одна карточка.'
+      : 'Сохранена одна карточка с источником Telegram. Попробуйте отправить ту же заявку ещё раз.';
+    run.textContent = 'Повторить отправку';
+    reset.hidden = false;
+  });
+  reset.addEventListener('click', () => {
+    cards.clear();
+    count.textContent = '0';
+    status.textContent = 'Повтор той же заявки не создаёт вторую карточку.';
+    run.textContent = 'Отправить тестовую заявку';
+    run.focus();
+    reset.hidden = true;
+  });
+});
