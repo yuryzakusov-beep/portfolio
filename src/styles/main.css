@@ -1700,3 +1700,27 @@ body.reduce-motion *::after {
 .aiaaa-course h3{font-size:1.24rem;margin:0 0 7px}.aiaaa-course p{margin:0 0 11px;color:var(--text-muted)}
 .aiaaa-certificate{color:var(--primary);display:inline-grid;gap:.5rem;max-width:565px;font-weight:740;text-decoration:underline;text-underline-offset:3px}
 @media(max-width:640px){.aiaaa-credentials{grid-template-columns:1fr}.aiaaa-portrait{max-width:300px}}
+
+/* Header keeps the same quiet palette as the page, with a readable name. */
+.site-header{background:#fffafd;border-bottom:1px solid #dac8de;box-shadow:0 4px 16px #4326530d}
+.site-header .brand-logo{color:#2d1c39;line-height:1.17}
+.site-header .brand-person{font-size:.89rem;color:#533a60;margin-top:3px}
+.site-header .brand-mark{background:#613777;box-shadow:none}
+.site-header .nav-links a{color:#392643;font-size:.92rem}
+.site-header .nav-links a:hover,.site-header .nav-links a:focus-visible,.site-header .nav-links a.is-current{background:#f0e4f2;color:#4d2865}
+.site-header .motion-toggle,.site-header .burger-btn{color:#513060;background:#f7edf7;border-color:#d6c2da}
+.site-header .motion-toggle:hover,.site-header .burger-btn:hover{color:#37174e;background:#f0e1f2;border-color:#ad8cb9}
+.site-header .motion-toggle[aria-pressed=true]{color:#4a285e;background:#ebdbef;border-color:#b294bd}
+.site-header .header-cta-desktop{background:#72375f;color:#fff}
+.lead-example{min-width:0;background:#fffdfd;color:#2d2135;border:1px solid #dbc9e1;border-radius:16px;padding:clamp(17px,3vw,34px);box-shadow:0 10px 28px #663d7b13}
+.lead-example-top>span,.lead-example-note{font-size:.92rem;color:#59465e}
+.lead-example h2{font-size:clamp(1.45rem,2.8vw,2.2rem);letter-spacing:-.036em;line-height:1.19;margin:.35rem 0 1rem}
+.lead-example-data{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-block:1px solid #e3d7e8;padding:.8rem 0;margin:0;gap:7px}
+.lead-example-data dt{font-size:.88rem;color:#58475f}.lead-example-data dd{margin:0;font-weight:810;color:#382046;overflow-wrap:anywhere}
+.lead-example-actions{display:flex;flex-wrap:wrap;gap:7px;margin-top:13px}
+.lead-example [hidden]{display:none!important}
+.lead-example-result{min-height:2.9em;font-weight:650;margin:.8rem 0 .3rem;line-height:1.4}
+.lead-example-note{margin:0}.lead-detail-link{display:inline-flex;align-items:center;min-height:44px;color:#5e306f;text-decoration:underline;font-weight:750;margin-top:5px}
+.lead-card-summary{padding:clamp(15px,3vw,34px);width:100%;height:100%;display:grid;align-content:center;gap:7px;background:#f2e8f5;color:#482752;line-height:1.45}
+.lead-card-summary strong{font-size:1.25rem}
+@media(max-width:430px){.site-header .brand-person{font-size:.82rem}.lead-example{padding:15px}.lead-example-actions .btn{font-size:.91rem;padding:9px 12px}}
