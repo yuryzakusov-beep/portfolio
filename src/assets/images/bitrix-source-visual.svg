@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="400" viewBox="0 0 640 400">
+  <rect width="640" height="400" fill="#efe3f4"/>
+  <rect x="41" y="30" width="558" height="340" rx="26" fill="#fffafd" stroke="#dbc5e3" stroke-width="2"/>
+  <g font-family="Arial, sans-serif">
+    <text x="72" y="78" fill="#66437a" font-size="22" font-weight="700">Битрикс24 · тестовые данные</text>
+    <text x="72" y="124" fill="#322143" font-size="32" font-weight="700">Две отправки. Одна заявка.</text>
+    <rect x="72" y="156" width="496" height="113" rx="15" fill="#f5ecf7"/>
+    <path d="M235 174v77M412 174v77" stroke="#dbc5e3" stroke-width="2"/>
+    <g fill="#624d70" font-size="20">
+      <text x="92" y="194">Источник</text><text x="255" y="194">Кампания</text><text x="432" y="194">Карточек</text>
+    </g>
+    <g fill="#322143" font-weight="700" font-size="26">
+      <text x="92" y="237">Telegram</text><text x="255" y="237">Услуги</text><text x="432" y="237">1</text>
+    </g>
+    <rect x="72" y="291" width="496" height="49" rx="12" fill="#e9f3ed"/>
+    <path d="m89 315 7 7 11-13" fill="none" stroke="#265038" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="120" y="323" fill="#265038" font-size="21" font-weight="700">Повтор не создал вторую карточку</text>
+  </g>
+</svg>
